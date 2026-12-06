@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RESET 기록">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<title>RESET 기록</title>
+<style>
+:root{--side:#12291f;--sideh:#1b3b2c;--lime:#c9eb74;--g:#1f4d36;--gd:#12291f;--gl:#dfeacf;--bg:#f4f5f0;--card:#fff;--ink:#17231c;--sub:#667267;--line:#e1e5dc;--warn:#8a5a00;--warnbg:#fff4d6;--soft:#e9f1df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.shell{display:flex;min-height:100vh}
+aside{display:none;width:220px;flex:none;background:var(--side);color:#e6efe8;padding:22px 14px;position:sticky;top:0;height:100vh;flex-direction:column}
+aside .logo{font-size:26px;font-weight:800;color:#fff;padding:0 6px}
+aside .logo small{font-size:15px;color:var(--lime);margin-left:2px}
+aside .tag2{font-size:10px;letter-spacing:.12em;color:#8fa797;padding:2px 6px 22px}
+aside .grp{font-size:10px;letter-spacing:.14em;color:#8fa797;padding:0 8px 8px}
+aside a{display:block;color:#dbe7de;text-decoration:none;font-size:14px;padding:12px 12px;border-radius:10px;margin-bottom:4px}
+aside a.on{background:var(--lime);color:var(--gd);font-weight:700}
+aside .foot{margin-top:auto;padding:14px 8px;border-top:1px solid #2a4a38;font-size:13px;line-height:1.6;color:#c9d8cd}
+aside .foot b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.content{flex:1;min-width:0}
+.page{max-width:980px;margin:0 auto;padding:18px 16px 96px}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--sub);margin:6px 0 4px}
+h1{font-size:26px;margin:0 0 4px;font-weight:600;color:var(--gd)}
+.sub{font-size:14px;color:var(--sub);margin:0 0 14px;line-height:1.55}
+.backl{background:none;border:0;color:var(--g);font-size:14px;padding:4px 0;margin-bottom:2px}
+.notice{background:var(--soft);border:1px solid #d3e2bd;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.55;color:#40523a;margin:0 0 12px}
+.notice b{color:var(--gd);margin-right:6px}
+.pos{display:flex;gap:6px;background:#e9ebe3;border-radius:12px;padding:6px;margin:0 0 14px;overflow-x:auto;align-items:center}
+.pos span.l{font-size:13px;font-weight:700;padding:0 10px;color:var(--gd);flex:none}
+.pos button{flex:none;border:0;background:none;font:inherit;font-size:14px;color:var(--sub);padding:9px 16px;border-radius:9px}
+.pos button.on{background:#fff;color:var(--gd);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.grid .card{margin:0}
+.card h2{font-size:16px;margin:0 0 8px;color:var(--gd);font-weight:600}
+.card .ey{font-size:10px;letter-spacing:.14em;color:var(--sub);margin-bottom:8px}
+.card.mine{background:var(--soft);border-color:#d3e2bd}
+.note{font-size:13px;color:var(--sub);line-height:1.55;margin:4px 0 0}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;margin:0 0 12px}
+.ok{background:var(--soft);color:var(--gd);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;margin:0 0 12px}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label.f small{font-weight:400;color:var(--sub)}
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fcfcfa;color:var(--ink)}
+textarea{min-height:68px;resize:vertical}
+.btn{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;padding:14px;border-radius:11px;border:0;background:var(--g);color:#fff;margin:8px 0;text-align:center;text-decoration:none}
+.btn.sec{background:#fff;color:var(--g);border:1px solid var(--g)}
+.btn.dng{background:#fff;color:#a12;border:1px solid #d99}
+.btn.inl{display:inline-block;width:auto;padding:12px 22px}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:10px 4px;font-size:15px;line-height:1.4}
+.chk input{width:22px;height:22px;margin:0;flex:none}
+.seg{display:flex;gap:8px;margin:2px 0 6px}
+.seg label{position:relative;flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 6px;text-align:center;font-size:14px;background:#fff}
+.seg input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.seg input:checked+span{font-weight:700}
+.seg label:has(input:checked){border-color:var(--g);background:var(--soft);color:var(--gd)}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.step{border-top:1px solid var(--line);padding:10px 0}
+.step:first-of-type{border-top:0}
+.step b{font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--gd);margin-right:4px}
+.tag.o{background:#eef0ea;color:var(--sub)}
+.item{display:block;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:12px 2px}
+.item:first-child{border-top:0}
+.item .t{font-size:15px;font-weight:600}
+.item .s{font-size:13px;color:var(--sub);margin-top:2px}
+.ref{background:#f4f5f0;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7}
+.ref b{color:var(--gd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px}
+.chips button.on{border-color:var(--g);background:var(--soft);color:var(--gd);font-weight:700}
+.timer{display:flex;gap:18px;align-items:center;margin:14px 0}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:var(--gd)}
+.ring .n small{font-size:10px;letter-spacing:.14em;font-weight:400;color:var(--sub)}
+.tsteps{flex:1;font-size:15px;line-height:1.5}
+.tsteps div{padding:8px 10px;border-radius:9px;margin-bottom:6px;background:#f4f5f0;color:var(--sub)}
+.tsteps div.on{background:var(--soft);color:var(--gd);font-weight:700}
+.big{font-size:24px;font-weight:700;color:var(--gd);margin:6px 0 12px}
+.kv{display:flex;gap:12px;border-top:1px solid #cfdcc0;padding:9px 0;font-size:14px}
+.kv span{width:76px;color:var(--sub);flex:none}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:2px}
+.flow div{font-size:12px;color:var(--sub);line-height:1.4}
+.flow b{display:block;color:var(--gd);font-size:14px}
+.flow i{font-style:normal;font-size:20px;font-weight:700;color:#9db58a;margin-right:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.cal .d{padding:8px 0;border-radius:8px;background:#fafaf7;color:var(--sub)}
+.cal .d.has{background:var(--soft);color:var(--gd);font-weight:700}
+.cal .h{color:var(--sub);padding:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal>div{background:#fff;border-radius:14px;padding:18px;max-width:420px;width:100%}
+.hide{display:none!important}
+#bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#bnav a{flex:1;text-align:center;padding:11px 0 10px;font-size:12px;color:var(--sub);text-decoration:none}
+#bnav a.on{color:var(--g);font-weight:700}
+@media(min-width:900px){
+ aside{display:flex}
+ #bnav{display:none}
+ .page{padding:26px 36px 60px}
+ h1{font-size:32px}
+ .grid.two{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="logo">RESET<small>20</small></div><div class="tag2">BASEBALL RECORD</div>
+  <div class="grp">MY TRAINING</div>
+  <a href="#/" data-k="home">훈련실</a>
+  <a href="#/cards" data-k="cards">S 카드</a>
+  <a href="#/new" data-k="new">기록하기</a>
+  <a href="#/growth" data-k="growth">성장 기록</a>
+  <a href="#/list" data-k="list">기록 모아보기</a>
+  <a href="#/backup" data-k="backup">백업·복원</a>
+  <a href="#/about" data-k="about">이 앱에 대해</a>
+  <div class="foot"><b>멘탈은 운영이다.</b>기분 개선보다<br>다음 1개로 기능 복귀.</div>
+</aside>
+<div class="content"><div class="page">
+  <button id="back" class="backl hide">← 뒤로</button>
+  <div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p class="sub" id="subt"></p>
+  <div id="posbar" class="pos hide"></div>
+  <div id="app"></div>
+</div></div>
+</div>
+<nav id="bnav">
+  <a href="#/" data-k="home">훈련실</a>
+  <a href="#/new" data-k="new">기록하기</a>
+  <a href="#/growth" data-k="growth">성장</a>
+  <a href="#/list" data-k="list">모아보기</a>
+  <a href="#/cards" data-k="cards">S 카드</a>
+  <a href="#/backup" data-k="backup">백업</a>
+</nav>
+<div id="modal" class="modal hide"></div>
+
+<script>
+"use strict";
+/* ---------- 저장소 (이 기기의 브라우저 저장소에만 저장, 서버 전송 없음) ---------- */
+var KEY="reset20.v1";
+var mem=null, storageOK=true;
+var POS=["투수","타자","수비수","포수"];
+var GTAGS=["집중 유지","준비","판단","꾸준한 노력","협력","도전","자기조절"];
+var GEX={"투수":["주자가 있는 상황에서도 포수와 정한 목표를 확인하고 던진 내 모습이 마음에 들었다.","서두르지 않고 시선 한 점에 집중한 뒤 투구를 시작했다.","결과와 관계없이 투구 전 목표를 확인하는 순서를 유지하겠다."],"타자":["삼진 뒤에도 다음 타석 준비 동작을 같은 순서로 한 내 모습이 마음에 들었다.","타석에 들어가기 전에 전환말을 하고 호흡을 한 번 했다.","결과와 관계없이 타석 준비 순서를 유지하겠다."],"수비수":["실책 뒤 다음 타구에 첫 스텝을 낸 내 모습이 마음에 들었다.","공이 오기 전에 전환말을 하고 자세를 낮췄다.","다음 이닝에도 첫 동작을 같은 순서로 하겠다."],"포수":["놓친 공 뒤에도 투수에게 사인을 같은 속도로 낸 내 모습이 마음에 들었다.","미트를 보고 호흡한 뒤 다음 공을 받았다.","다음 경기에서도 공 사이에 호흡하는 순서를 유지하겠다."]};
+function emptyState(){return {v:2,cards:[],records:[],practice:[],growth:[],meta:{lastBackup:null,noticeSeen:false,pos:"투수"}};}
+function load(){
+  try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&(o.v===1||o.v===2))return norm(o);}}catch(e){storageOK=false;}
+  return emptyState();
+}
+function norm(o){
+  o.v=2;o.cards=Array.isArray(o.cards)?o.cards:[];o.records=Array.isArray(o.records)?o.records:[];o.practice=Array.isArray(o.practice)?o.practice:[];o.growth=Array.isArray(o.growth)?o.growth:[];
+  o.meta=o.meta||{lastBackup:null,noticeSeen:false};if(POS.indexOf(o.meta.pos)<0)o.meta.pos="투수";
+  o.cards.forEach(function(c){if(POS.indexOf(c.pos)<0)c.pos="투수";if(!c.situation&&c.name)c.situation=c.name;});o.records.forEach(function(r){if(POS.indexOf(r.pos)<0)r.pos="투수";});return o;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(mem));storageOK=true;return true;}catch(e){storageOK=false;return false;}
+}
+mem=load();
+if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist();}catch(e){}}
+
+/* ---------- 유틸 ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function nowISO(){return new Date().toISOString();}
+function byId(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null;}
+function toast(msg){var m=$("#modal");m.innerHTML='<div><p style="margin:0 0 12px;font-size:15px;line-height:1.55">'+esc(msg)+'</p><button class="btn" id="ok">확인</button></div>';m.classList.remove("hide");$("#ok").onclick=function(){m.classList.add("hide");};}
+function ask(msg,okLabel,cb){var m=$("#modal");m.innerHTML='<div><p style="margin:0 0 12px;font-size:15px;line-height:1.55">'+esc(msg)+'</p><button class="btn dng" id="y">'+esc(okLabel)+'</button><button class="btn sec" id="n">취소</button></div>';m.classList.remove("hide");$("#n").onclick=function(){m.classList.add("hide");};$("#y").onclick=function(){m.classList.add("hide");cb();};}
+function download(name,type,text){
+  var b=new Blob([text],{type:type});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+var SIGNALS=[["body","몸에 힘·호흡이 달라짐"],["loop","같은 생각이 반복됨"],["result","결과를 먼저 떠올림"],["none","해당 없음"]];
+var OBST=["아쉬움","두려움","완벽주의","평가"];
+
+/* ---------- 라우터 ---------- */
+var view=$("#app");
+var timerH=null;
+function setPage(eyebrow,t,sub,o){
+  o=o||{};$("#eyebrow").textContent=eyebrow||"";$("#title").textContent=t;$("#subt").textContent=sub||"";$("#subt").classList.toggle("hide",!sub);
+  var b=$("#back");if(o.back){b.classList.remove("hide");b.onclick=function(){location.hash=o.back;};}else b.classList.add("hide");
+  var pb=$("#posbar");
+  if(o.pos===false){pb.classList.add("hide");}
+  else{pb.classList.remove("hide");pb.innerHTML='<span class="l">나의 포지션</span>'+POS.map(function(p){return '<button data-p="'+p+'" class="'+(p===mem.meta.pos?'on':'')+'">'+p+'</button>';}).join("");
+    pb.querySelectorAll("button").forEach(function(e){e.onclick=function(){mem.meta.pos=e.dataset.p;save();route();};});}
+}
+function setTitle(t,back){setPage("",t,"",{back:back,pos:false});}
+function cardLabel(c){return c.situation||c.name||"(상황 없음)";}
+function curCards(){return mem.cards.filter(function(c){return c.pos===mem.meta.pos;});}
+function curRecs(){return mem.records.filter(function(r){return r.pos===mem.meta.pos;});}
+function route(){
+  if(timerH){clearInterval(timerH);timerH=null;}
+  var h=location.hash.replace(/^#/,"")||"/";var p=h.split("/").filter(Boolean);var k="home";
+  window.scrollTo(0,0);
+  if(!p.length){k="home";home();}
+  else if(p[0]==="new"){k="new";recForm(null,p[1]);}
+  else if(p[0]==="rec"){k="list";recView(p[1]);}
+  else if(p[0]==="edit"){k="list";recForm(p[1]);}
+  else if(p[0]==="growth"){k="growth";growth(p[1]);}
+  else if(p[0]==="list"){k="list";list();}
+  else if(p[0]==="cards"){k="cards";cards();}
+  else if(p[0]==="card"){k="cards";cardForm(p[1]);}
+  else if(p[0]==="backup"){k="backup";backup();}
+  else if(p[0]==="about"){k="about";about();}
+  else{home();}
+  document.querySelectorAll("[data-k]").forEach(function(a){a.classList.toggle("on",a.dataset.k===k);});
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- 훈련실 ---------- */
+var selCard=null;
+function home(){
+  setPage("YOUR NEXT ONE STARTS HERE","다음 1개.","정한 순서로 지금 할 행동에 복귀합니다.");
+  var cs=curCards(),pos=mem.meta.pos;
+  if(!selCard||!byId(cs,selCard))selCard=cs[0]?cs[0].id:null;
+  var c=byId(cs,selCard),h="";
+  if(!storageOK)h+='<div class="warn">이 브라우저에서는 기록을 저장할 수 없습니다. 사생활 보호 모드이거나 저장소 사용이 막혀 있을 수 있습니다. 이 상태에서 쓴 기록은 창을 닫으면 사라집니다.</div>';
+  if(!mem.meta.noticeSeen){
+    h+='<div class="card"><h2>먼저 읽어 주세요</h2><p class="note" style="font-size:14px;color:var(--ink)">이 앱의 기록은 평가 대상이 아닙니다. 판단하지 않고 있었던 것만 씁니다. 기록은 이 휴대폰 안에만 저장되고 어디로도 전송되지 않습니다. 누구에게 보여 줄지는 본인이 정합니다.</p><p class="note" style="color:var(--warn)">앱이나 브라우저 데이터를 지우면 기록도 사라집니다. 「백업·복원」에서 파일로 저장해 두세요.</p><button class="btn" id="seen">읽었습니다</button></div>';
+  }
+  h+='<div class="notice"><b>교실 연습용</b>실전에서는 미리 정한 S 카드의 순서를 경기 템포에 맞게 실행하고, 기록은 경기 후 그날 안에 남깁니다.</div>';
+  h+='<div class="grid two"><div class="card"><div class="ey">01 / RESET PRACTICE</div><h2>어떤 상황에서 복귀할까요?</h2>';
+  if(cs.length){
+    h+='<div class="chips">'+cs.map(function(x){return '<button data-c="'+esc(x.id)+'" class="'+(x.id===selCard?'on':'')+'">'+esc(cardLabel(x))+'</button>';}).join("")+'</div>';
+    var steps=[];if(c.trans)steps.push(["① 전환말",c.trans]);var sk=(c.skills||[]).filter(Boolean).join(" → ");if(sk)steps.push(["② 준비 기술",sk]);if(c.action)steps.push(["③ 수행 행동",c.action]);
+    h+='<div class="timer"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="#e9ebe3" stroke-width="9"/><circle id="arc" cx="75" cy="75" r="66" fill="none" stroke="#1f4d36" stroke-width="9" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><div class="n"><span id="tn">20</span><small>SECONDS</small></div></div>'
+    +'<div class="tsteps" id="tsteps">'+(steps.length?steps.map(function(x,i){return '<div data-i="'+i+'"><small>'+esc(x[0])+'</small><br>'+esc(x[1])+'</div>';}).join(""):'<div>이 카드에 실행 순서가 아직 없습니다.</div>')+'</div></div>'
+    +'<p class="note">20초 동안 카드의 실행 순서를 차례로 읽으며 따라 해 봅니다. 교실에는 경기 압박이 없으므로 순서를 실행할 수 있는지 확인하는 용도입니다.</p>'
+    +'<button class="btn inl" id="tgo">20초 연습 시작</button>';
+  }else{
+    h+='<p class="note" style="font-size:14px;color:var(--ink)">'+esc(pos)+' S 카드가 아직 없습니다. 8회기에서 만든 S 설계지와 S 카드를 옮겨 적으면 여기에서 연습할 수 있습니다.</p><a class="btn inl" href="#/card/new">'+esc(pos)+' S 카드 만들기</a>';
+  }
+  h+='</div><div><div class="card mine"><div class="ey">MY S CARD</div>';
+  if(c){h+='<p class="note" style="margin:0">'+esc(pos)+'의 다음 1개</p><div class="big">“'+esc(c.trans||"-")+'”</div>'
+    +(c.signal?'<div class="kv"><span>나의 신호</span><b>'+esc(c.signal)+'</b></div>':'')+(c.obstacle?'<div class="kv"><span>걸림돌</span><b>'+esc(c.obstacle)+'</b></div>':'')
+    +'<div class="kv"><span>준비 기술</span><b>'+esc((c.skills||[]).filter(Boolean).join(" → ")||"-")+'</b></div><div class="kv"><span>수행 행동</span><b>'+esc(c.action||"-")+'</b></div>'
+    +'<a class="btn sec" href="#/card/'+esc(c.id)+'">나의 S 카드 수정</a>';}
+  else h+='<p class="note">아직 카드가 없습니다.</p>';
+  var pc=mem.practice.filter(function(x){return x.pos===pos;}).length;
+  h+='</div><div class="card"><p class="note" style="margin:0">'+esc(pos)+' 연습 횟수</p><div class="big" style="margin:4px 0 0">'+pc+' <small style="font-size:13px;font-weight:400;color:var(--sub)">회</small></div><p class="note">횟수는 점수가 아닙니다.</p></div></div></div>';
+  h+='<a class="btn" href="#/new">오늘 기록하기</a><a class="btn sec" href="#/growth">성장 기록 한 줄 남기기</a>';
+  var n=mem.records.length,sb=0,lb=mem.meta.lastBackup;mem.records.forEach(function(r){if(!lb||r.updatedAt>lb)sb++;});
+  if(n&&sb>0)h+='<p class="note" style="text-align:center;color:var(--warn)">마지막 백업 이후 '+(lb?'바뀐 ':'')+'기록 '+sb+'개 · <a href="#/backup">백업하기</a></p>';
+  h+='<div class="card"><div class="flow"><div><i>R</i><b>인식</b>정서·신체 신호를 알아차림</div><div><i>E</i><b>걸림돌 확인</b>방해하는 것을 확인</div><div><i>S</i><b>설계</b>S 카드로 준비</div><div><i>E</i><b>실행</b>설계대로 즉시 실행</div><div><i>T</i><b>기록</b>그날 안에 3줄</div></div></div>';
+  h+='<p class="note" style="text-align:center">RESET의 성공 기준은 기분 개선이 아니라 실행과 복귀입니다.</p>';
+  view.innerHTML=h;
+  var sn=$("#seen");if(sn)sn.onclick=function(){mem.meta.noticeSeen=true;save();home();};
+  document.querySelectorAll("[data-c]").forEach(function(e){e.onclick=function(){selCard=e.dataset.c;home();};});
+  var go=$("#tgo");if(go)go.onclick=function(){
+    var T=20,t0=Date.now(),els=document.querySelectorAll("#tsteps [data-i]"),n=els.length;go.disabled=true;go.textContent="연습 중…";
+    timerH=setInterval(function(){
+      var el=(Date.now()-t0)/1000,left=Math.max(0,T-el);
+      $("#tn").textContent=Math.ceil(left);$("#arc").setAttribute("stroke-dashoffset",String(414.7*(el/T>1?1:el/T)));
+      var idx=Math.min(n-1,Math.floor(el/(T/Math.max(n,1))));els.forEach(function(x,i){x.classList.toggle("on",i===idx);});
+      if(left<=0){clearInterval(timerH);timerH=null;mem.practice.push({id:uid(),pos:pos,cardId:c.id,at:nowISO()});save();home();}
+    },100);
+  };
+}
+
+function about(){
+  setPage("ABOUT","이 앱에 대해","",{back:"#/",pos:false});
+  view.innerHTML='<div class="card"><h2>저장과 개인정보</h2><p class="note" style="font-size:14px;color:var(--ink)">기록은 이 기기의 브라우저 저장소에만 저장됩니다. 계정, 로그인, 서버 전송이 없습니다. 개발자와 다른 사람은 이 기록을 볼 수 없습니다. 기록을 보여 줄지는 본인이 정하며, 「백업·복원」에서 파일로 내보낼 때만 밖으로 나갑니다.</p></div><div class="card"><h2>사용 방법</h2><p class="note" style="font-size:14px;color:var(--ink)">그날 안에, 개인 시간에 씁니다. 먼저 확인 두 가지를 하고, 기록할 장면이 있으면 1·2·3줄을 씁니다. 장면이 없던 날은 「오늘 해낸 것」 한 줄과 확인만으로 끝납니다.</p></div><div class="card"><h2>알려 드리는 것</h2><p class="note" style="font-size:14px;color:var(--ink)">이 앱의 효과는 아직 확인되지 않았습니다. 기록 방법과 문구는 RESET 프로그램의 운영용 설계입니다. 점수, 비율, 순위를 계산하지 않습니다. 연습 횟수와 기록 개수는 점수가 아닙니다.</p></div><div class="card"><h2>삭제</h2><p class="note" style="font-size:14px;color:var(--ink)">기록은 하나씩 삭제할 수 있고, 「백업·복원」 메뉴에서 전체를 삭제할 수도 있습니다. 삭제한 기록은 되돌릴 수 없습니다.</p></div>';
+}
+
+/* ---------- S 카드 ---------- */
+function cards(){
+  setPage("MY S CARD","개인 S 카드","경기에서 꺼내 쓸 나만의 순서입니다. 포지션별로 따로 저장됩니다.");
+  var h='<p class="note" style="margin:0 0 10px">8회기에서 만든 S 설계지와 S 카드의 내용을 그대로 옮겨 적습니다. 순서는 실행 순서입니다.</p>';
+  if(curCards().length){h+='<div class="card">';curCards().forEach(function(c){h+='<a class="item" href="#/card/'+esc(c.id)+'"><div class="t">'+esc(cardLabel(c))+'</div><div class="s">'+esc([c.trans,(c.skills||[]).filter(Boolean).join(" → "),c.action].filter(Boolean).join(" → "))+'</div></a>';});h+='</div>';}
+  h+='<a class="btn" href="#/card/new">'+esc(mem.meta.pos)+' S 카드 추가</a>';
+  view.innerHTML=h;
+}
+function cardForm(id){
+  var c=id==="new"?{id:uid(),pos:mem.meta.pos,name:"",situation:"",signal:"",obstacle:"",trans:"",skills:["",""],action:""}:byId(mem.cards,id);
+  if(!c){location.hash="#/cards";return;}
+  var isNew=id==="new";
+  setPage("MY S CARD",(isNew?"S 카드 만들기":"S 카드 수정")+" · "+c.pos,"",{back:"#/cards",pos:false});
+  var sk=c.skills||["",""];
+  view.innerHTML='<div class="card"><h2>8회기 S 설계지에서 옮겨 적기</h2><label class="f">상황 <small>(필수 · 훈련실과 기록에서 이 카드의 이름으로 쓰입니다. 예: 볼넷 직후)</small></label><input type="text" id="c_sit" value="'+esc(c.situation||c.name||"")+'"><div id="c_dup" class="warn hide" style="margin:8px 0 0">같은 상황의 카드가 이미 있습니다. 같은 이름이면 훈련실과 기록 목록에서 구분하기 어렵습니다.</div>'
+  +'<label class="f">나의 신호 <small>(선택)</small></label><input type="text" id="c_sig" value="'+esc(c.signal)+'">'
+  +'<label class="f">걸림돌 <small>(선택)</small></label><input type="text" id="c_obs" value="'+esc(c.obstacle)+'"></div>'
+  +'<div class="card"><h2>실행 순서</h2>'
+  +'<label class="f">① 전환말</label><input type="text" id="c_tr" value="'+esc(c.trans)+'">'
+  +'<label class="f">② 준비 기술 <small>(1~2개, 순서대로)</small></label><div class="row"><input type="text" id="c_s1" value="'+esc(sk[0]||"")+'"><input type="text" id="c_s2" value="'+esc(sk[1]||"")+'"></div>'
+  +'<label class="f">③ 수행 행동</label><input type="text" id="c_ac" value="'+esc(c.action)+'">'
+  +'<p class="note">카드의 내용은 선수 본인이 정한 것입니다. 바꾸고 싶으면 언제든 수정할 수 있습니다.</p></div>'
+  +'<button class="btn" id="c_save">저장</button>'+(isNew?'':'<button class="btn dng" id="c_del">이 카드 삭제</button>');
+  function dupOf(v){var k=v.replace(/\s+/g,"");if(!k)return null;for(var i=0;i<mem.cards.length;i++){var x=mem.cards[i];if(x.id!==c.id&&x.pos===c.pos&&(x.situation||x.name||"").replace(/\s+/g,"")===k)return x;}return null;}
+  $("#c_sit").addEventListener("input",function(){var n=$("#c_dup");n.classList.toggle("hide",!dupOf(this.value));});
+  $("#c_save").onclick=function(){
+    c.situation=$("#c_sit").value.trim();c.name="";c.signal=$("#c_sig").value.trim();c.obstacle=$("#c_obs").value.trim();
+    c.trans=$("#c_tr").value.trim();c.skills=[$("#c_s1").value.trim(),$("#c_s2").value.trim()];c.action=$("#c_ac").value.trim();c.updatedAt=nowISO();
+    if(!c.situation){toast("상황을 적어 주세요. 이 상황이 카드의 이름으로 쓰입니다.");return;}
+    if(!c.trans&&!c.action){toast("전환말과 수행 행동 중 하나는 적어 주세요.");return;}
+    function commit(){if(isNew)mem.cards.push(c);if(!save())toast("저장하지 못했습니다. 브라우저 저장소를 확인해 주세요.");else location.hash="#/cards";}
+    if(dupOf(c.situation))ask("같은 상황의 카드가 이미 있습니다. 그래도 저장하시겠습니까?","그래도 저장",commit);else commit();
+  };
+  var d=$("#c_del");if(d)d.onclick=function(){ask("이 S 카드를 삭제합니다. 이미 쓴 기록은 그대로 남습니다.","삭제",function(){mem.cards=mem.cards.filter(function(x){return x.id!==c.id;});save();location.hash="#/cards";});};
+}
+
+/* ---------- 기록 작성 ---------- */
+function recForm(id,cardId){
+  var isNew=!id;
+  var r=isNew?{id:uid(),pos:mem.meta.pos,date:today(),situation:"",cardId:cardId||(curCards()[0]&&curCards()[0].id)||"",scene:"",did:"",steps:{trans:null,skill:null,action:null},signals:[],force:false,
+    r1:{emo:"",body:"",obst:[]},s2:{action:"",trans:"",routine:"",exec:"",recovery:""},pattern:"",next:"",createdAt:nowISO()}:byId(mem.records,id);
+  if(!r){location.hash="#/list";return;}
+  setPage("TRACK",(isNew?"오늘 기록하기":"기록 수정")+" · "+r.pos,"그날 안에, 개인 시간에 씁니다. 판단하지 않고 있었던 것만 씁니다.",{back:isNew?"#/":"#/rec/"+r.id,pos:isNew});
+
+  function needScene(){
+    var st=r.steps,miss=(st.trans===false||st.skill===false||st.action===false);
+    var sig=r.signals.some(function(s){return s!=="none";});
+    return miss||sig||r.force;
+  }
+  function stepsDone(){return r.steps.trans!==null&&r.steps.skill!==null&&r.steps.action!==null;}
+  function sigDone(){return r.signals.length>0;}
+
+  function draw(){
+    var card=byId(mem.cards,r.cardId),h="",pcs=mem.cards.filter(function(c){return c.pos===r.pos;});
+    h+='<div class="card"><div class="row"><div><label class="f" style="margin-top:0">날짜</label><input type="date" id="f_date" value="'+esc(r.date)+'"></div><div><label class="f" style="margin-top:0">상황 <small>(이닝·타석)</small></label><input type="text" id="f_sit" value="'+esc(r.situation)+'"></div></div>';
+    if(pcs.length){h+='<label class="f">참고할 S 카드</label><select id="f_card"><option value="">선택 안 함</option>'+pcs.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===r.cardId?' selected':'')+'>'+esc(cardLabel(c))+'</option>';}).join("")+'</select>';}
+    if(card)h+='<div class="ref" style="margin-top:10px">'+(card.signal?'<b>나의 신호</b> '+esc(card.signal)+'<br>':'')+(card.obstacle?'<b>걸림돌</b> '+esc(card.obstacle)+'<br>':'')+'<b>① 전환말</b> '+esc(card.trans||"-")+'<br><b>② 준비 기술</b> '+esc((card.skills||[]).filter(Boolean).join(" → ")||"-")+'<br><b>③ 수행 행동</b> '+esc(card.action||"-")+'</div>';
+    h+='</div>';
+
+    h+='<div class="card"><h2>오늘 해낸 것 <small style="font-weight:400;color:var(--sub)">(선택)</small></h2><p class="note" style="margin:0 0 6px">정한 것 중 실제로 한 것, 걸림돌이 나타난 뒤 다시 시작한 순간. “잘했다”가 아니라 한 행동으로 씁니다. 예: 전환말을 하고 사인을 봤다.</p><textarea id="f_did">'+esc(r.did)+'</textarea></div>';
+
+    h+='<div class="card"><h2>확인 ① 시작 확인</h2><p class="note" style="margin:0 0 4px">정한 3단계 중 실제로 한 것은 어느 것입니까?</p>';
+    [["trans","전환말"],["skill","준비 기술"],["action","수행 행동"]].forEach(function(p){
+      h+='<div class="step"><b>'+p[1]+'</b><div class="seg"><label><input type="radio" name="st_'+p[0]+'" value="1"'+(r.steps[p[0]]===true?' checked':'')+'><span>했다</span></label><label><input type="radio" name="st_'+p[0]+'" value="0"'+(r.steps[p[0]]===false?' checked':'')+'><span>하지 않았다</span></label></div></div>';
+    });
+    h+='</div>';
+
+    h+='<div class="card"><h2>확인 ② 신호 확인</h2><p class="note" style="margin:0 0 4px">오늘 해당하는 것을 모두 고릅니다.</p>';
+    SIGNALS.forEach(function(s){h+='<label class="chk"><input type="checkbox" data-sig="'+s[0]+'"'+(r.signals.indexOf(s[0])>=0?' checked':'')+'><span>'+esc(s[1])+'</span></label>';});
+    h+='</div>';
+
+    if(stepsDone()&&sigDone()){
+      if(needScene()){
+        h+='<div class="warn" style="background:#e7f3ec;color:var(--gd)">빠진 단계가 있거나 신호에 체크했습니다. 그 순간이 기록할 장면입니다. 1·2·3줄을 씁니다.</div>';
+        h+='<div class="card"><label class="f" style="margin-top:0">장면 한 줄 <small>(무슨 일이 있었나)</small></label><input type="text" id="f_scene" value="'+esc(r.scene)+'"></div>';
+        h+='<div class="card"><h2>1줄 · R·E</h2><label class="f" style="margin-top:0">신호 · 정서</label><input type="text" id="f_emo" value="'+esc(r.r1.emo)+'"><label class="f">신호 · 신체</label><input type="text" id="f_body" value="'+esc(r.r1.body)+'"><label class="f">걸림돌 <small>(해당하는 것 모두)</small></label>';
+        OBST.forEach(function(o){h+='<label class="chk"><input type="checkbox" data-obst="'+esc(o)+'"'+(r.r1.obst.indexOf(o)>=0?' checked':'')+'><span>'+esc(o)+'</span></label>';});
+        h+='</div>';
+        h+='<div class="card"><h2>2줄 · S·E</h2><label class="f" style="margin-top:0">수행 행동</label><input type="text" id="f_s2a" value="'+esc(r.s2.action)+'"><div class="row"><div><label class="f">전환말</label><input type="text" id="f_s2t" value="'+esc(r.s2.trans)+'"></div><div><label class="f">루틴</label><input type="text" id="f_s2r" value="'+esc(r.s2.routine)+'"></div></div>'
+        +'<label class="f">실행</label><div class="seg">'+[["설계대로 실행","설계대로"],["일부 실행","일부"],["쓰지 못함","쓰지 못함"]].map(function(x){return '<label><input type="radio" name="exec" value="'+x[0]+'"'+(r.s2.exec===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>';}).join("")+'</div>'
+        +'<label class="f">복귀 체감 <small>(선택)</small></label><div class="seg">'+["빠름","보통","오래 걸림"].map(function(x){return '<label><input type="radio" name="rec" value="'+x+'"'+(r.s2.recovery===x?' checked':'')+'><span>'+x+'</span></label>';}).join("")+'</div></div>';
+        h+='<div class="card"><label class="f" style="margin-top:0">오늘의 패턴 <small>(선택: 시선·몸·말·루틴 등 잘된 조건)</small></label><input type="text" id="f_pat" value="'+esc(r.pattern)+'"></div>';
+        h+='<div class="card"><h2>3줄 · 다음 적용 하나</h2><p class="note" style="margin:0 0 6px">유지 또는 바꿀 행동을 하나만 씁니다.</p><input type="text" id="f_next" value="'+esc(r.next)+'"></div>';
+      }else{
+        h+='<div class="warn" style="background:#e7f3ec;color:var(--gd)">3단계를 모두 했고 해당 신호가 없습니다. 오늘은 한 줄 기록으로 끝납니다.</div>';
+        if(!r.force)h+='<button class="btn sec" id="open123">그래도 기록할 장면이 있었다고 느끼면 1·2·3줄 열기</button>';
+      }
+    }else{
+      h+='<p class="note" style="text-align:center">확인 ①②에 모두 답하면 이어서 쓸 칸이 정해집니다.</p>';
+    }
+    h+='<button class="btn" id="f_save">저장</button>';
+    if(!isNew)h+='<button class="btn dng" id="f_del">이 기록 삭제</button>';
+    view.innerHTML=h;
+    bind();
+  }
+  function grab(){ /* 현재 입력값을 r에 반영 */
+    var v=function(s){var e=$(s);return e?e.value:null;};
+    var d=v("#f_date");if(d!==null)r.date=d;
+    var x;
+    if((x=v("#f_sit"))!==null)r.situation=x;if((x=v("#f_did"))!==null)r.did=x;if((x=v("#f_card"))!==null)r.cardId=x;
+    if((x=v("#f_scene"))!==null)r.scene=x;if((x=v("#f_emo"))!==null)r.r1.emo=x;if((x=v("#f_body"))!==null)r.r1.body=x;
+    if((x=v("#f_s2a"))!==null)r.s2.action=x;if((x=v("#f_s2t"))!==null)r.s2.trans=x;if((x=v("#f_s2r"))!==null)r.s2.routine=x;
+    if((x=v("#f_pat"))!==null)r.pattern=x;if((x=v("#f_next"))!==null)r.next=x;
+  }
+  function bind(){
+    var fc=$("#f_card");if(fc)fc.onchange=function(){grab();draw();};
+    ["trans","skill","action"].forEach(function(k){document.querySelectorAll('input[name="st_'+k+'"]').forEach(function(e){e.onchange=function(){grab();r.steps[k]=(e.value==="1");draw();};});});
+    document.querySelectorAll("[data-sig]").forEach(function(e){e.onchange=function(){
+      grab();var k=e.dataset.sig,a=r.signals.slice();
+      if(e.checked){if(k==="none")a=["none"];else{a=a.filter(function(z){return z!=="none";});a.push(k);}}else a=a.filter(function(z){return z!==k;});
+      r.signals=a;draw();};});
+    document.querySelectorAll("[data-obst]").forEach(function(e){e.onchange=function(){var k=e.dataset.obst;r.r1.obst=r.r1.obst.filter(function(z){return z!==k;});if(e.checked)r.r1.obst.push(k);};});
+    document.querySelectorAll('input[name="exec"]').forEach(function(e){e.onchange=function(){r.s2.exec=e.value;};});
+    document.querySelectorAll('input[name="rec"]').forEach(function(e){e.onchange=function(){r.s2.recovery=e.value;};});
+    var o=$("#open123");if(o)o.onclick=function(){grab();r.force=true;draw();};
+    $("#f_save").onclick=function(){
+      grab();
+      if(!stepsDone()||!sigDone()){toast("확인 ①②에 모두 답해 주세요. 해당 없음도 하나의 답입니다.");return;}
+      if(!r.date){toast("날짜를 입력해 주세요.");return;}
+      r.hasScene=needScene();r.updatedAt=nowISO();
+      if(isNew)mem.records.push(r);
+      if(save())location.hash="#/rec/"+r.id;else toast("저장하지 못했습니다. 브라우저 저장소를 확인해 주세요.");
+    };
+    var dl=$("#f_del");if(dl)dl.onclick=function(){delRec(r.id);};
+  }
+  draw();
+}
+function delRec(id){ask("이 기록을 삭제합니다. 되돌릴 수 없습니다.","삭제",function(){mem.records=mem.records.filter(function(x){return x.id!==id;});save();location.hash="#/list";});}
+
+/* ---------- 성장 기록 ---------- */
+function growth(date){
+  setPage("GROWTH LOG","성장 기록","내가 한 선택과 행동을 남기고 다음 경기로 이어갑니다.");
+  var pos=mem.meta.pos;date=date&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date:today();
+  function find(d){for(var i=0;i<mem.growth.length;i++){var x=mem.growth[i];if(x.pos===pos&&x.date===d)return x;}return null;}
+  var g=find(date),ex=GEX[pos],h="";
+  h+='<div class="ok"><b style="font-size:16px">남이 아닌 나 스스로에게 해 주는 칭찬 한 줄입니다.</b><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--g)">자세히 보기</summary><p class="note" style="color:var(--ink);margin:6px 0 0">나만 보는 기록이며, 다른 사람이 어떻게 봤는지가 아니라 내가 마음에 든 것을 남깁니다. 결과와 관계없습니다. 쓸 것이 없는 날은 쓰지 않아도 됩니다. 한 문항만 써도 됩니다.<br>※ 「기록하기」의 “오늘 해낸 것”은 미리 정한 것 중 실제로 한 행동이고, 여기의 “마음에 든 것”은 내 기준으로 좋았던 것입니다.</p></details></div>';
+  h+='<div class="grid two"><div class="card"><h2>'+esc(pos)+'의 성장 기록 <span class="tag" style="float:right">'+(g?'수정':'새 기록')+'</span></h2>'
+  +'<label class="f">기록 날짜</label><input type="date" id="g_date" value="'+esc(date)+'"><p class="note">남의 평가나 기록 결과가 아니라 내 기준으로 씁니다. 같은 날짜·포지션의 기록은 수정하여 저장합니다. 날짜를 바꾸면 그 날짜의 기록을 불러옵니다.</p>'
+  +[["g_good","오늘 내가 마음에 든 것은 무엇인가?","good",0],["g_did","그것을 위해 내가 선택하고 실행한 것은 무엇인가?","did",1],["g_keep","다음 경기에서도 유지하고 싶은 것은 무엇인가?","keep",2]].map(function(q){
+    return '<label class="f">'+q[1]+(q[2]==="good"?' <small>(나에게 인정해 주고 싶은 것)</small>':'')+'</label><textarea id="'+q[0]+'" maxlength="1000" placeholder="'+esc(ex[q[3]])+'">'+esc(g?g[q[2]]:"")+'</textarea><p class="note" id="'+q[0]+'_n">'+(g?String(g[q[2]]).length:0)+' / 1,000자 · 선택 작성</p>';}).join("")
+  +'<label class="f">내가 확인한 행동 <small>(선택 · 해당하는 것을 표시)</small></label><div class="chips" id="g_tags">'+GTAGS.map(function(t){return '<button type="button" data-t="'+esc(t)+'" class="'+(g&&g.tags.indexOf(t)>=0?'on':'')+'">'+esc(t)+'</button>';}).join("")+'</div>'
+  +'<button class="btn" id="g_save">성장 기록 저장</button>'+(g?'<button class="btn dng" id="g_del">이 기록 삭제</button>':'')+'</div>';
+  // right
+  var ym=date.slice(0,7),mine=mem.growth.filter(function(x){return x.pos===pos;}),inM=mine.filter(function(x){return x.date.slice(0,7)===ym;}).sort(function(a,b){return a.date<b.date?1:-1;});
+  h+='<div><div class="card"><div class="ey">'+esc(pos)+' 작성 예시</div><h2>결과 외에도 남길 수 있습니다.</h2>'
+  +['오늘 내가 마음에 든 것은 무엇인가?','그것을 위해 내가 선택하고 실행한 것은 무엇인가?','다음 경기에서도 유지하고 싶은 것은 무엇인가?'].map(function(q,i){return '<div class="kv" style="flex-direction:column;gap:2px"><b>'+q+'</b><span style="width:auto;color:var(--ink)">'+esc(ex[i])+'</span></div>';}).join("")
+  +'<p class="note">예시는 저장되지 않습니다. 내 경험과 내 말로 적어 주세요.</p></div>'
+  +'<div class="card"><h2>날짜별 조회 · '+esc(pos)+'</h2><input type="month" id="g_month" value="'+esc(ym)+'" style="width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px">'
+  +(inM.length?inM.map(function(x){return '<a class="item" href="#/growth/'+esc(x.date)+'"><div class="t">'+esc(x.date)+'</div><div class="s">'+esc((x.good||x.did||x.keep||x.tags.join(", ")).slice(0,40))+'</div></a>';}).join(""):'<p class="note">이 기간에 남긴 성장 기록이 없습니다. 기록하고 싶은 날에 시작하세요.</p>')+'</div>';
+  var cnt={};mine.forEach(function(x){x.tags.forEach(function(t){cnt[t]=(cnt[t]||0)+1;});});
+  var rec=GTAGS.filter(function(t){return cnt[t]>=2;});
+  h+='<div class="card"><h2>반복해서 표시한 행동</h2>'+(rec.length?'<div class="chips">'+rec.map(function(t){return '<span class="tag">'+esc(t)+' · '+cnt[t]+'일</span>';}).join("")+'</div>':'<p class="note">같은 행동을 서로 다른 날짜에 2번 이상 표시하면 여기에 나타납니다. 기록이 적다고 없는 것은 아닙니다.</p>')
+  +'<p class="note">직접 표시한 날짜 수만 보여 주며, 성격이나 능력을 평가하지 않습니다. 선수 간 비교도 없습니다.</p></div></div></div>';
+  view.innerHTML=h;
+  [["g_good"],["g_did"],["g_keep"]].forEach(function(q){var e=$("#"+q[0]);e.addEventListener("input",function(){$("#"+q[0]+"_n").textContent=e.value.length+" / 1,000자 · 선택 작성";});});
+  $("#g_date").onchange=function(){if(this.value)location.hash="#/growth/"+this.value;};
+  $("#g_month").onchange=function(){if(this.value){var d=this.value+"-01";var f=mine.filter(function(x){return x.date.slice(0,7)===this.value;}.bind(this)).sort(function(a,b){return a.date<b.date?1:-1;})[0];location.hash="#/growth/"+(f?f.date:d);}};
+  var tags=g?g.tags.slice():[];
+  document.querySelectorAll("#g_tags button").forEach(function(b){b.onclick=function(){var t=b.dataset.t,i=tags.indexOf(t);if(i>=0)tags.splice(i,1);else tags.push(t);b.classList.toggle("on",i<0);};});
+  $("#g_save").onclick=function(){
+    var v={good:$("#g_good").value.trim(),did:$("#g_did").value.trim(),keep:$("#g_keep").value.trim()};
+    if(!v.good&&!v.did&&!v.keep&&!tags.length){toast("한 문항이나 행동 한 개만 적어도 저장됩니다.");return;}
+    if(!g){g={id:uid(),pos:pos,date:date,createdAt:nowISO()};mem.growth.push(g);}
+    g.good=v.good;g.did=v.did;g.keep=v.keep;g.tags=GTAGS.filter(function(t){return tags.indexOf(t)>=0;});g.updatedAt=nowISO();
+    if(save())toast("저장했습니다.");else toast("저장하지 못했습니다. 브라우저 저장소를 확인해 주세요.");
+    setTimeout(function(){growth(date);},0);
+  };
+  var d=$("#g_del");if(d)d.onclick=function(){ask("이 성장 기록을 삭제합니다. 되돌릴 수 없습니다.","삭제",function(){mem.growth=mem.growth.filter(function(x){return x.id!==g.id;});save();growth(date);});};
+}
+
+/* ---------- 기록 보기 / 목록 ---------- */
+function recView(id){
+  var r=byId(mem.records,id);if(!r){location.hash="#/list";return;}
+  setPage("TRACK","기록 · "+r.pos,"",{back:"#/list",pos:false});
+  var st=function(v){return v===true?"했다":v===false?"하지 않았다":"-";};
+  var sig=r.signals.map(function(k){return (SIGNALS.filter(function(s){return s[0]===k;})[0]||[0,k])[1];}).join(", ")||"-";
+  var h='<div class="card"><h2>'+esc(r.date)+(r.situation?' · '+esc(r.situation):'')+'</h2><span class="tag">'+(r.hasScene?'장면 기록':'한 줄 기록')+'</span>'
+  +'<p style="margin:12px 0 4px;font-size:14px"><b>오늘 해낸 것</b><br>'+(esc(r.did).replace(/\n/g,"<br>")||"-")+'</p>'
+  +'<p style="margin:12px 0 4px;font-size:14px"><b>시작 확인</b> 전환말 '+st(r.steps.trans)+' · 준비 기술 '+st(r.steps.skill)+' · 수행 행동 '+st(r.steps.action)+'<br><b>신호 확인</b> '+esc(sig)+'</p></div>';
+  if(r.hasScene){
+    h+='<div class="card"><p style="margin:0 0 8px;font-size:14px"><b>장면</b><br>'+esc(r.scene||"-")+'</p>'
+    +'<p style="margin:8px 0;font-size:14px"><b>1줄 R·E</b><br>정서 '+esc(r.r1.emo||"-")+' · 신체 '+esc(r.r1.body||"-")+'<br>걸림돌 '+esc(r.r1.obst.join(", ")||"-")+'</p>'
+    +'<p style="margin:8px 0;font-size:14px"><b>2줄 S·E</b><br>수행 행동 '+esc(r.s2.action||"-")+' · 전환말 '+esc(r.s2.trans||"-")+' · 루틴 '+esc(r.s2.routine||"-")+'<br>실행 '+esc(r.s2.exec||"-")+(r.s2.recovery?' · 복귀 체감 '+esc(r.s2.recovery):'')+'</p>'
+    +(r.pattern?'<p style="margin:8px 0;font-size:14px"><b>오늘의 패턴</b><br>'+esc(r.pattern)+'</p>':'')
+    +'<p style="margin:8px 0 0;font-size:14px"><b>3줄 다음 적용 하나</b><br>'+esc(r.next||"-")+'</p></div>';
+  }
+  h+='<a class="btn sec" href="#/edit/'+esc(r.id)+'">수정</a><button class="btn dng" id="v_del">삭제</button>';
+  view.innerHTML=h;$("#v_del").onclick=function(){delRec(r.id);};
+}
+function list(){
+  setPage("TRACK","기록 모아보기",mem.meta.pos+" 기록입니다. 기록은 순위나 점수로 계산되지 않습니다.");
+  var rs=curRecs().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.createdAt<b.createdAt?1:-1);});
+  if(!rs.length){view.innerHTML='<div class="card"><p class="note">'+esc(mem.meta.pos)+' 기록이 아직 없습니다.</p></div><a class="btn" href="#/new">오늘 기록하기</a>';return;}
+  var h='<div class="card">';
+  rs.forEach(function(r){h+='<a class="item" href="#/rec/'+esc(r.id)+'"><div class="t">'+esc(r.date)+(r.situation?' · '+esc(r.situation):'')+'</div><div class="s"><span class="tag'+(r.hasScene?'':' o')+'">'+(r.hasScene?'장면':'한 줄')+'</span>'+esc((r.scene||r.did||"").slice(0,40))+'</div></a>';});
+  h+='</div>';
+  var ym=today().slice(0,7),days=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),first=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).getDay(),has={};
+  rs.forEach(function(r){if(r.date.slice(0,7)===ym)has[+r.date.slice(8,10)]=1;});
+  var cal='<div class="card"><h2>'+ym.replace("-","년 ")+'월</h2><div class="cal">'+["일","월","화","수","목","금","토"].map(function(x){return '<div class="h">'+x+'</div>';}).join("");
+  for(var i=0;i<first;i++)cal+='<div></div>';for(var d=1;d<=days;d++)cal+='<div class="d'+(has[d]?' has':'')+'">'+d+'</div>';
+  cal+='</div><p class="note">기록한 날에 표시만 합니다. 비율이나 연속 일수는 계산하지 않습니다.</p></div>';
+  view.innerHTML='<div class="grid two"><div>'+h+'</div><div>'+cal+'</div></div>';
+}
+
+/* ---------- 백업 / 복원 / 전체 삭제 ---------- */
+function csvCell(s){s=String(s==null?"":s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function backup(){
+  setPage("BACKUP","백업·복원","",{pos:false});
+  var lb=mem.meta.lastBackup;
+  view.innerHTML='<div class="card"><h2>파일로 저장</h2><p class="note" style="font-size:14px;color:var(--ink)">기록은 이 휴대폰에만 있습니다. 폰을 바꾸거나 앱·브라우저 데이터를 지우면 사라지므로 가끔 파일로 저장해 두세요.</p>'
+  +'<p class="note">마지막 백업: '+(lb?esc(lb.slice(0,10)):'없음')+'</p>'
+  +'<button class="btn" id="b_json">전체 백업 (JSON)</button><button class="btn sec" id="b_csv">기록 표로 저장 (CSV)</button><button class="btn sec" id="b_gcsv">성장 기록 표로 저장 (CSV)</button><button class="btn sec hide" id="b_share">파일 공유…</button>'
+  +'<p class="note">파일을 누구에게 줄지는 본인이 정합니다. 보내지 않아도 불이익이 없습니다.</p></div>'
+  +'<div class="card"><h2>백업 파일에서 복원</h2><p class="note">같은 기록은 덮어쓰지 않고 합칩니다.</p><input type="file" id="b_file" accept=".json,application/json"></div>'
+  +'<div class="card"><h2>전체 삭제</h2><p class="note">이 기기의 기록, 성장 기록, S 카드를 모두 지웁니다.</p><button class="btn dng" id="b_wipe">전체 삭제</button></div>';
+  function stamp(){mem.meta.lastBackup=nowISO();save();}
+  function jsonText(){return JSON.stringify({app:"reset20",v:2,exportedAt:nowISO(),cards:mem.cards,records:mem.records,practice:mem.practice,growth:mem.growth},null,1);}
+  $("#b_json").onclick=function(){download("reset20-backup-"+today()+".json","application/json",jsonText());stamp();backup();};
+  $("#b_csv").onclick=function(){
+    var head=["포지션","날짜","상황","구분","오늘 해낸 것","전환말 했나","준비 기술 했나","수행 행동 했나","신호 확인","장면","정서","신체","걸림돌","수행 행동","전환말","루틴","실행","복귀 체감","오늘의 패턴","다음 적용"];
+    var yn=function(v){return v===true?"했다":v===false?"하지 않았다":"";};
+    var rows=mem.records.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(r){
+      return [r.pos,r.date,r.situation,r.hasScene?"장면":"한 줄",r.did,yn(r.steps.trans),yn(r.steps.skill),yn(r.steps.action),r.signals.map(function(k){return (SIGNALS.filter(function(s){return s[0]===k;})[0]||[0,k])[1];}).join("/"),r.scene,r.r1.emo,r.r1.body,r.r1.obst.join("/"),r.s2.action,r.s2.trans,r.s2.routine,r.s2.exec,r.s2.recovery,r.pattern,r.next].map(csvCell).join(",");});
+    download("reset20-records-"+today()+".csv","text/csv;charset=utf-8","﻿"+head.map(csvCell).join(",")+"\r\n"+rows.join("\r\n"));stamp();backup();
+  };
+  $("#b_gcsv").onclick=function(){
+    var head=["포지션","날짜","마음에 든 것","선택하고 실행한 것","유지하고 싶은 것","확인한 행동"];
+    var rows=mem.growth.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(x){return [x.pos,x.date,x.good,x.did,x.keep,x.tags.join("/")].map(csvCell).join(",");});
+    download("reset20-growth-"+today()+".csv","text/csv;charset=utf-8","\ufeff"+head.map(csvCell).join(",")+"\r\n"+rows.join("\r\n"));stamp();backup();
+  };
+  if(navigator.canShare&&window.File){try{var tf=new File(["{}"],"t.json",{type:"application/json"});if(navigator.canShare({files:[tf]})){var sb=$("#b_share");sb.classList.remove("hide");sb.onclick=function(){var f=new File([jsonText()],"reset20-backup-"+today()+".json",{type:"application/json"});navigator.share({files:[f],title:"RESET 기록 백업"}).then(stamp).catch(function(){});};}}catch(e){}}
+  $("#b_file").onchange=function(e){
+    var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var o=JSON.parse(rd.result);if(!o||o.app!=="reset20"||(o.v!==1&&o.v!==2)||!Array.isArray(o.records))throw 0;
+        var addR=0,addC=0;
+        (o.cards||[]).forEach(function(c){if(c&&typeof c.id==="string"&&!byId(mem.cards,c.id)){mem.cards.push({id:c.id,pos:POS.indexOf(c.pos)>=0?c.pos:"투수",name:String(c.name||""),situation:String(c.situation||c.name||""),signal:String(c.signal||""),obstacle:String(c.obstacle||""),trans:String(c.trans||""),skills:[String((c.skills||[])[0]||""),String((c.skills||[])[1]||"")],action:String(c.action||""),updatedAt:String(c.updatedAt||nowISO())});addC++;}});
+        o.records.forEach(function(r){if(r&&typeof r.id==="string"&&r.steps&&r.r1&&r.s2&&!byId(mem.records,r.id)){if(POS.indexOf(r.pos)<0)r.pos="투수";mem.records.push(r);addR++;}});
+        var addG=0;(o.growth||[]).forEach(function(x){if(x&&typeof x.id==="string"&&typeof x.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!byId(mem.growth,x.id)){mem.growth.push({id:x.id,pos:POS.indexOf(x.pos)>=0?x.pos:"투수",date:x.date,good:String(x.good||"").slice(0,1000),did:String(x.did||"").slice(0,1000),keep:String(x.keep||"").slice(0,1000),tags:GTAGS.filter(function(t){return (x.tags||[]).indexOf(t)>=0;}),createdAt:String(x.createdAt||nowISO()),updatedAt:String(x.updatedAt||nowISO())});addG++;}});
+        save();toast("복원했습니다. 기록 "+addR+"개, S 카드 "+addC+"개, 성장 기록 "+addG+"개를 추가했습니다.");
+      }catch(err){toast("이 앱의 백업 파일이 아닙니다.");}
+    };rd.readAsText(f);
+  };
+  $("#b_wipe").onclick=function(){ask("이 기기의 모든 기록, 성장 기록, S 카드를 삭제합니다. 되돌릴 수 없습니다. 먼저 백업하셨습니까?","전체 삭제",function(){mem=emptyState();mem.meta.noticeSeen=true;selCard=null;save();location.hash="#/";});};
+}
+
+/* ---------- 시작 ---------- */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+route();
+</script>
+</body>
+</html>
