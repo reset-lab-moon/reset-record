@@ -146,6 +146,8 @@ textarea{min-height:68px;resize:vertical}
 var KEY="reset20.v1";
 var mem=null, storageOK=true;
 var POS=["투수","타자","수비수","포수"];
+var OBEX=[["아쉬움","방금 그 공(타구·타석)이 계속 떠오른다 / 그때 다르게 했으면 하는 생각이 든다"],["두려움","또 같은 일이 생길까 봐 겁난다 / 이번에 놓치면 큰일이라는 생각이 든다"],["완벽주의","완벽하게 해야 한다는 생각이 든다 / 조금이라도 빗나가면 안 된다는 생각이 든다"],["평가","다른 사람이 나를 어떻게 볼까 신경 쓰인다 / 결과로 내 가치가 정해지는 것 같다"]];
+function obstHelp(){return '<details style="margin:6px 0 0"><summary style="cursor:pointer;color:var(--g);font-size:14px">걸림돌 예시 보기</summary><div class="ref" style="margin-top:6px">'+OBEX.map(function(x){return '<b>'+x[0]+'</b> '+esc(x[1]);}).join("<br>")+'</div><p class="note">참고용이며 저장되지 않습니다. 내 경험과 내 말로 적습니다. 해당하는 것이 없어도 됩니다.</p></details>';}
 var GTAGS=["집중 유지","준비","판단","꾸준한 노력","협력","도전","자기조절"];
 var GEX={"투수":["주자가 있는 상황에서도 포수와 정한 목표를 확인하고 던진 내 모습이 마음에 들었다.","서두르지 않고 시선 한 점에 집중한 뒤 투구를 시작했다.","결과와 관계없이 투구 전 목표를 확인하는 순서를 유지하겠다."],"타자":["삼진 뒤에도 다음 타석 준비 동작을 같은 순서로 한 내 모습이 마음에 들었다.","타석에 들어가기 전에 전환말을 하고 호흡을 한 번 했다.","결과와 관계없이 타석 준비 순서를 유지하겠다."],"수비수":["실책 뒤 다음 타구에 첫 스텝을 낸 내 모습이 마음에 들었다.","공이 오기 전에 전환말을 하고 자세를 낮췄다.","다음 이닝에도 첫 동작을 같은 순서로 하겠다."],"포수":["놓친 공 뒤에도 투수에게 사인을 같은 속도로 낸 내 모습이 마음에 들었다.","미트를 보고 호흡한 뒤 다음 공을 받았다.","다음 경기에서도 공 사이에 호흡하는 순서를 유지하겠다."]};
 function emptyState(){return {v:2,cards:[],records:[],practice:[],growth:[],meta:{lastBackup:null,noticeSeen:false,pos:"투수"}};}
@@ -285,7 +287,7 @@ function cardForm(id){
   var sk=c.skills||["",""];
   view.innerHTML='<div class="card"><h2>8회기 S 설계지에서 옮겨 적기</h2><label class="f">상황 <small>(필수 · 훈련실과 기록에서 이 카드의 이름으로 쓰입니다. 예: 볼넷 직후)</small></label><input type="text" id="c_sit" value="'+esc(c.situation||c.name||"")+'"><div id="c_dup" class="warn hide" style="margin:8px 0 0">같은 상황의 카드가 이미 있습니다. 같은 이름이면 훈련실과 기록 목록에서 구분하기 어렵습니다.</div>'
   +'<label class="f">나의 신호 <small>(선택)</small></label><input type="text" id="c_sig" value="'+esc(c.signal)+'">'
-  +'<label class="f">걸림돌 <small>(선택)</small></label><input type="text" id="c_obs" value="'+esc(c.obstacle)+'"></div>'
+  +'<label class="f">걸림돌 <small>(선택)</small></label><input type="text" id="c_obs" value="'+esc(c.obstacle)+'">'+obstHelp()+'</div>'
   +'<div class="card"><h2>실행 순서</h2>'
   +'<label class="f">① 전환말</label><input type="text" id="c_tr" value="'+esc(c.trans)+'">'
   +'<label class="f">② 준비 기술 <small>(1~2개, 순서대로)</small></label><div class="row"><input type="text" id="c_s1" value="'+esc(sk[0]||"")+'"><input type="text" id="c_s2" value="'+esc(sk[1]||"")+'"></div>'
@@ -346,6 +348,7 @@ function recForm(id,cardId){
         h+='<div class="card"><label class="f" style="margin-top:0">장면 한 줄 <small>(무슨 일이 있었나)</small></label><input type="text" id="f_scene" value="'+esc(r.scene)+'"></div>';
         h+='<div class="card"><h2>1줄 · R·E</h2><label class="f" style="margin-top:0">신호 · 정서</label><input type="text" id="f_emo" value="'+esc(r.r1.emo)+'"><label class="f">신호 · 신체</label><input type="text" id="f_body" value="'+esc(r.r1.body)+'"><label class="f">걸림돌 <small>(해당하는 것 모두)</small></label>';
         OBST.forEach(function(o){h+='<label class="chk"><input type="checkbox" data-obst="'+esc(o)+'"'+(r.r1.obst.indexOf(o)>=0?' checked':'')+'><span>'+esc(o)+'</span></label>';});
+        h+=obstHelp();
         h+='</div>';
         h+='<div class="card"><h2>2줄 · S·E</h2><label class="f" style="margin-top:0">수행 행동</label><input type="text" id="f_s2a" value="'+esc(r.s2.action)+'"><div class="row"><div><label class="f">전환말</label><input type="text" id="f_s2t" value="'+esc(r.s2.trans)+'"></div><div><label class="f">루틴</label><input type="text" id="f_s2r" value="'+esc(r.s2.routine)+'"></div></div>'
         +'<label class="f">실행</label><div class="seg">'+[["설계대로 실행","설계대로"],["일부 실행","일부"],["쓰지 못함","쓰지 못함"]].map(function(x){return '<label><input type="radio" name="exec" value="'+x[0]+'"'+(r.s2.exec===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>';}).join("")+'</div>'
