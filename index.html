@@ -181,7 +181,9 @@ function download(name,type,text){
   var b=new Blob([text],{type:type});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 }
 
-var SIGNALS=[["body","몸에 힘·호흡이 달라짐"],["loop","같은 생각이 반복됨"],["result","결과를 먼저 떠올림"],["none","해당 없음"]];
+var SIG_A=[["body","몸에 힘·호흡이 달라짐"],["emo","정서(불안·초조 등)가 올라옴"]],SIG_B=[["loop","같은 생각이 반복됨"],["result","결과를 먼저 떠올림"]],SIG_N=["none","신호·걸림돌 모두 해당 없음"];
+var SIGNALS=SIG_A.concat(SIG_B,[SIG_N]);
+function sigText(arr,codes,none){var t=arr.filter(function(s){return codes.indexOf(s[0])>=0;}).map(function(s){return s[1];});if(!t.length&&codes.indexOf("none")>=0)t=[none||"해당 없음"];return t;}
 var OBST=["아쉬움","두려움","완벽주의","평가"];
 
 /* ---------- 라우터 ---------- */
@@ -254,7 +256,7 @@ function home(){
   h+='<a class="btn" href="#/new">오늘 기록하기</a><a class="btn sec" href="#/growth">성장 기록 한 줄 남기기</a>';
   var n=mem.records.length,sb=0,lb=mem.meta.lastBackup;mem.records.forEach(function(r){if(!lb||r.updatedAt>lb)sb++;});
   if(n&&sb>0)h+='<p class="note" style="text-align:center;color:var(--warn)">마지막 백업 이후 '+(lb?'바뀐 ':'')+'기록 '+sb+'개 · <a href="#/backup">백업하기</a></p>';
-  h+='<div class="card"><div class="flow"><div><i>R</i><b>인식</b>정서·신체 신호를 알아차림</div><div><i>E</i><b>걸림돌 확인</b>방해하는 것을 확인</div><div><i>S</i><b>설계</b>S 카드로 준비</div><div><i>E</i><b>실행</b>설계대로 즉시 실행</div><div><i>T</i><b>기록</b>그날 안에 3줄</div></div></div>';
+  h+='<div class="card"><div class="flow"><div><i>R</i><b>인식</b>정서·신체 신호를 알아차림</div><div><i>E</i><b>걸림돌 확인</b>그 순간 주의를 차지한 것을 확인</div><div><i>S</i><b>설계</b>S 카드로 준비</div><div><i>E</i><b>실행</b>설계대로 즉시 실행</div><div><i>T</i><b>기록</b>그날 안에 3줄</div></div></div>';
   h+='<p class="note" style="text-align:center">RESET의 성공 기준은 기분 개선이 아니라 실행과 복귀입니다.</p>';
   view.innerHTML=h;
   var sn=$("#seen");if(sn)sn.onclick=function(){mem.meta.noticeSeen=true;save();home();};
@@ -342,13 +344,16 @@ function recForm(id,cardId){
     });
     h+='</div>';
 
-    h+='<div class="card"><h2>확인 ② 신호 확인</h2><p class="note" style="margin:0 0 4px">오늘 해당하는 것을 모두 고릅니다.</p>';
-    SIGNALS.forEach(function(s){h+='<label class="chk"><input type="checkbox" data-sig="'+s[0]+'"'+(r.signals.indexOf(s[0])>=0?' checked':'')+'><span>'+esc(s[1])+'</span></label>';});
+    h+='<div class="card"><h2>확인 ② 신호·걸림돌 확인</h2><p class="note" style="margin:0 0 4px">오늘 해당하는 것을 모두 고릅니다.</p>';
+    function sigBox(s){return '<label class="chk"><input type="checkbox" data-sig="'+s[0]+'"'+(r.signals.indexOf(s[0])>=0?' checked':'')+'><span>'+esc(s[1])+'</span></label>';}
+    h+='<label class="f">신호 <small>(정서·신체)</small></label>'+SIG_A.map(sigBox).join("");
+    h+='<label class="f">걸림돌 <small>(생각)</small></label>'+SIG_B.map(sigBox).join("");
+    h+='<div style="margin-top:6px">'+sigBox(SIG_N)+'</div>';
     h+='</div>';
 
     if(stepsDone()&&sigDone()){
       if(needScene()){
-        h+='<div class="warn" style="background:#e7f3ec;color:var(--gd)">빠진 단계가 있거나 신호에 체크했습니다. 그 순간이 기록할 장면입니다. 1·2·3줄을 씁니다.</div>';
+        h+='<div class="warn" style="background:#e7f3ec;color:var(--gd)">빠진 단계가 있거나 신호나 걸림돌에 체크했습니다. 그 순간이 기록할 장면입니다. 1·2·3줄을 씁니다.</div>';
         h+='<div class="card"><label class="f" style="margin-top:0">장면 한 줄 <small>(무슨 일이 있었나)</small></label><input type="text" id="f_scene" value="'+esc(r.scene)+'"></div>';
         h+='<div class="card"><h2>1줄 · R·E</h2><label class="f" style="margin-top:0">신호 · 정서</label><input type="text" id="f_emo" value="'+esc(r.r1.emo)+'"><label class="f">신호 · 신체</label><input type="text" id="f_body" value="'+esc(r.r1.body)+'"><label class="f">걸림돌 <small>(해당하는 것 모두)</small></label>';
         OBST.forEach(function(o){h+='<label class="chk"><input type="checkbox" data-obst="'+esc(o)+'"'+(r.r1.obst.indexOf(o)>=0?' checked':'')+'><span>'+esc(o)+'</span></label>';});
@@ -360,7 +365,7 @@ function recForm(id,cardId){
         h+='<div class="card"><label class="f" style="margin-top:0">오늘의 패턴 <small>(선택: 시선·몸·말·루틴 등 잘된 조건)</small></label><input type="text" id="f_pat" value="'+esc(r.pattern)+'"></div>';
         h+='<div class="card"><h2>3줄 · 다음 적용 하나</h2><p class="note" style="margin:0 0 6px">유지 또는 바꿀 행동을 하나만 씁니다.</p><input type="text" id="f_next" value="'+esc(r.next)+'"></div>';
       }else{
-        h+='<div class="warn" style="background:#e7f3ec;color:var(--gd)">3단계를 모두 했고 해당 신호가 없습니다. 오늘은 한 줄 기록으로 끝납니다.</div>';
+        h+='<div class="warn" style="background:#e7f3ec;color:var(--gd)">3단계를 모두 했고 해당하는 신호·걸림돌이 없습니다. 오늘은 한 줄 기록으로 끝납니다.</div>';
         if(!r.force)h+='<button class="btn sec" id="open123">그래도 기록할 장면이 있었다고 느끼면 1·2·3줄 열기</button>';
       }
     }else{
@@ -451,10 +456,10 @@ function recView(id){
   var r=byId(mem.records,id);if(!r){location.hash="#/list";return;}
   setPage("TRACK","기록 · "+r.pos,"",{back:"#/list",pos:false});
   var st=function(v){return v===true?"했다":v===false?"하지 않았다":"-";};
-  var sig=r.signals.map(function(k){return (SIGNALS.filter(function(s){return s[0]===k;})[0]||[0,k])[1];}).join(", ")||"-";
+  var sigA=sigText(SIG_A,r.signals).join(", "),sigB=sigText(SIG_B,r.signals).join(", "),sigN=r.signals.indexOf("none")>=0?SIG_N[1]:"";
   var h='<div class="card"><h2>'+esc(r.date)+(r.situation?' · '+esc(r.situation):'')+'</h2><span class="tag">'+(r.hasScene?'장면 기록':'한 줄 기록')+'</span>'
   +'<p style="margin:12px 0 4px;font-size:14px"><b>오늘 해낸 것</b><br>'+(esc(r.did).replace(/\n/g,"<br>")||"-")+'</p>'
-  +'<p style="margin:12px 0 4px;font-size:14px"><b>시작 확인</b> 전환말 '+st(r.steps.trans)+' · 준비 기술 '+st(r.steps.skill)+' · 수행 행동 '+st(r.steps.action)+'<br><b>신호 확인</b> '+esc(sig)+'</p></div>';
+  +'<p style="margin:12px 0 4px;font-size:14px"><b>시작 확인</b> 전환말 '+st(r.steps.trans)+' · 준비 기술 '+st(r.steps.skill)+' · 수행 행동 '+st(r.steps.action)+''+(sigN?'<br><b>신호·걸림돌 확인</b> 해당 없음':'<br><b>신호 확인</b> '+esc(sigA||"-")+'<br><b>걸림돌 확인</b> '+esc(sigB||"-"))+'</p></div>';
   if(r.hasScene){
     h+='<div class="card"><p style="margin:0 0 8px;font-size:14px"><b>장면</b><br>'+esc(r.scene||"-")+'</p>'
     +'<p style="margin:8px 0;font-size:14px"><b>1줄 R·E</b><br>정서 '+esc(r.r1.emo||"-")+' · 신체 '+esc(r.r1.body||"-")+'<br>걸림돌 '+esc(r.r1.obst.join(", ")||"-")+'</p>'
@@ -495,10 +500,10 @@ function backup(){
   function jsonText(){return JSON.stringify({app:"reset20",v:2,exportedAt:nowISO(),cards:mem.cards,records:mem.records,practice:mem.practice,growth:mem.growth},null,1);}
   $("#b_json").onclick=function(){download("reset20-backup-"+today()+".json","application/json",jsonText());stamp();backup();};
   $("#b_csv").onclick=function(){
-    var head=["포지션","날짜","상황","구분","오늘 해낸 것","전환말 했나","준비 기술 했나","수행 행동 했나","신호 확인","장면","정서","신체","걸림돌","수행 행동","전환말","루틴","실행","복귀 체감","오늘의 패턴","다음 적용"];
+    var head=["포지션","날짜","상황","구분","오늘 해낸 것","전환말 했나","준비 기술 했나","수행 행동 했나","신호 확인","걸림돌 확인","장면","정서","신체","걸림돌","수행 행동","전환말","루틴","실행","복귀 체감","오늘의 패턴","다음 적용"];
     var yn=function(v){return v===true?"했다":v===false?"하지 않았다":"";};
     var rows=mem.records.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(r){
-      return [r.pos,r.date,r.situation,r.hasScene?"장면":"한 줄",r.did,yn(r.steps.trans),yn(r.steps.skill),yn(r.steps.action),r.signals.map(function(k){return (SIGNALS.filter(function(s){return s[0]===k;})[0]||[0,k])[1];}).join("/"),r.scene,r.r1.emo,r.r1.body,r.r1.obst.join("/"),r.s2.action,r.s2.trans,r.s2.routine,r.s2.exec,r.s2.recovery,r.pattern,r.next].map(csvCell).join(",");});
+      return [r.pos,r.date,r.situation,r.hasScene?"장면":"한 줄",r.did,yn(r.steps.trans),yn(r.steps.skill),yn(r.steps.action),sigText(SIG_A,r.signals,"해당 없음").join("/"),sigText(SIG_B,r.signals,"해당 없음").join("/"),r.scene,r.r1.emo,r.r1.body,r.r1.obst.join("/"),r.s2.action,r.s2.trans,r.s2.routine,r.s2.exec,r.s2.recovery,r.pattern,r.next].map(csvCell).join(",");});
     download("reset20-records-"+today()+".csv","text/csv;charset=utf-8","﻿"+head.map(csvCell).join(",")+"\r\n"+rows.join("\r\n"));stamp();backup();
   };
   $("#b_gcsv").onclick=function(){
