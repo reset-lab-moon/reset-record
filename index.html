@@ -154,6 +154,8 @@ var SIGEX=[["정서","불안 · 초조 · 긴장 · 조급함 · 답답함 · �
 function sigHelp(){return '<details style="margin:6px 0 0"><summary style="cursor:pointer;color:var(--g);font-size:14px">신호 예시 보기</summary><div class="ref" style="margin-top:6px">'+SIGEX.map(function(x){return '<b>'+x[0]+'</b> '+esc(x[1]);}).join("<br>")+'</div><p class="note">참고용이며 저장되지 않습니다. 내 경험과 내 말로 적습니다. 이 밖에 다른 것이어도 됩니다. 해당하는 것이 없어도 됩니다.</p></details>';}
 var TREX=["다음 공","이 공 하나","내 존","다음 타구","지금 하나씩"];
 function transHelp(){return '<details style="margin:6px 0 0"><summary style="cursor:pointer;color:var(--g);font-size:14px">전환말 예시 보기</summary><div class="ref" style="margin-top:6px">'+TREX.map(function(x){return '「'+esc(x)+'」';}).join(" ")+'</div><p class="note">참고용이며 저장되지 않습니다. 평소 하던 말이 있으면 그대로 써도 됩니다. 내 말로 적습니다. 이 밖에 다른 말이어도 됩니다.</p></details>';}
+var SKEX=[["호흡","편안하게 한 번 내쉰다 / 숨을 내쉬며 손의 힘을 빼 본다 / 박스 호흡·4-7-8 호흡 (경기 전·이닝 사이 후보. 불편하거나 어지러우면 중단)"],["그라운딩","발바닥으로 지면을 디디는 압력을 느낀다 / 공의 실밥, 배트나 미트의 감각을 확인한다"],["시선 한 점","사인 · 투수 손 · 미트 · 타자 (필요한 경기 시야를 제한하지 않는다. 준비 시점의 단서)"],["첫 동작","글러브 고쳐 쥐기 / 무릎 낮추기 / 미트 위치 재설정"]];
+function skillHelp(){return '<details style="margin:6px 0 0"><summary style="cursor:pointer;color:var(--g);font-size:14px">준비 기술 예시 보기</summary><div class="ref" style="margin-top:6px">'+SKEX.map(function(x){return '<b>'+x[0]+'</b> '+esc(x[1]);}).join("<br>")+'</div><p class="note">참고용이며 저장되지 않습니다. 필요한 1~2개만 고르고, 평소 하던 동작이 있으면 그대로 써도 됩니다. 내 말로 적습니다. 이 밖에 다른 것이어도 됩니다. 경기에서 쓰는 방법은 지도자와 조율합니다.</p></details>';}
 var GTAGS=["집중 유지","준비","판단","꾸준한 노력","협력","도전","자기조절"];
 var GEX={"투수":["주자가 있는 상황에서도 포수와 정한 목표를 확인하고 던진 내 모습이 마음에 들었다.","서두르지 않고 시선 한 점에 집중한 뒤 투구를 시작했다.","결과와 관계없이 투구 전 목표를 확인하는 순서를 유지하겠다."],"타자":["삼진 뒤에도 다음 타석 준비 동작을 같은 순서로 한 내 모습이 마음에 들었다.","타석에 들어가기 전에 전환말을 하고 호흡을 한 번 했다.","결과와 관계없이 타석 준비 순서를 유지하겠다."],"수비수":["실책 뒤 다음 타구에 첫 스텝을 낸 내 모습이 마음에 들었다.","공이 오기 전에 전환말을 하고 자세를 낮췄다.","다음 이닝에도 첫 동작을 같은 순서로 하겠다."],"포수":["놓친 공 뒤에도 투수에게 사인을 같은 속도로 낸 내 모습이 마음에 들었다.","미트를 보고 호흡한 뒤 다음 공을 받았다.","다음 경기에서도 공 사이에 호흡하는 순서를 유지하겠다."]};
 function emptyState(){return {v:2,cards:[],records:[],practice:[],growth:[],meta:{lastBackup:null,noticeSeen:false,pos:"투수"}};}
@@ -300,7 +302,7 @@ function cardForm(id){
   +'<label class="f">걸림돌 <small>(선택)</small></label><input type="text" id="c_obs" value="'+esc(c.obstacle)+'">'+obstHelp()+'</div>'
   +'<div class="card"><h2>실행 순서</h2>'
   +'<label class="f">① 전환말</label><input type="text" id="c_tr" value="'+esc(c.trans)+'">'+transHelp()
-  +'<label class="f">② 준비 기술 <small>(1~2개, 순서대로)</small></label><div class="row"><input type="text" id="c_s1" value="'+esc(sk[0]||"")+'"><input type="text" id="c_s2" value="'+esc(sk[1]||"")+'"></div>'
+  +'<label class="f">② 준비 기술 <small>(1~2개, 순서대로)</small></label><div class="row"><input type="text" id="c_s1" value="'+esc(sk[0]||"")+'"><input type="text" id="c_s2" value="'+esc(sk[1]||"")+'"></div>'+skillHelp()
   +'<label class="f">③ 수행 행동</label><input type="text" id="c_ac" value="'+esc(c.action)+'">'
   +'<p class="note">카드의 내용은 선수 본인이 정한 것입니다. 바꾸고 싶으면 언제든 수정할 수 있습니다.</p></div>'
   +'<button class="btn" id="c_save">저장</button>'+(isNew?'':'<button class="btn dng" id="c_del">이 카드 삭제</button>');
@@ -363,7 +365,7 @@ function recForm(id,cardId){
         OBST.forEach(function(o){h+='<label class="chk"><input type="checkbox" data-obst="'+esc(o)+'"'+(r.r1.obst.indexOf(o)>=0?' checked':'')+'><span>'+esc(o)+'</span></label>';});
         h+=obstHelp();
         h+='</div>';
-        h+='<div class="card"><h2>2줄 · S·E</h2><label class="f" style="margin-top:0">수행 행동</label><input type="text" id="f_s2a" value="'+esc(r.s2.action)+'"><div class="row"><div><label class="f">전환말</label><input type="text" id="f_s2t" value="'+esc(r.s2.trans)+'"></div><div><label class="f">루틴</label><input type="text" id="f_s2r" value="'+esc(r.s2.routine)+'"></div></div>'+transHelp()
+        h+='<div class="card"><h2>2줄 · S·E</h2><label class="f" style="margin-top:0">수행 행동</label><input type="text" id="f_s2a" value="'+esc(r.s2.action)+'"><div class="row"><div><label class="f">전환말</label><input type="text" id="f_s2t" value="'+esc(r.s2.trans)+'"></div><div><label class="f">루틴</label><input type="text" id="f_s2r" value="'+esc(r.s2.routine)+'"></div></div>'+transHelp()+skillHelp()
         +'<label class="f">실행</label><div class="seg">'+[["설계대로 실행","설계대로"],["일부 실행","일부"],["쓰지 못함","쓰지 못함"]].map(function(x){return '<label><input type="radio" name="exec" value="'+x[0]+'"'+(r.s2.exec===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>';}).join("")+'</div>'
         +'<label class="f">복귀 체감 <small>(선택)</small></label><div class="seg">'+["빠름","보통","오래 걸림"].map(function(x){return '<label><input type="radio" name="rec" value="'+x+'"'+(r.s2.recovery===x?' checked':'')+'><span>'+x+'</span></label>';}).join("")+'</div></div>';
         h+='<div class="card"><label class="f" style="margin-top:0">오늘의 패턴 <small>(선택: 시선·몸·말·루틴 등 잘된 조건)</small></label><input type="text" id="f_pat" value="'+esc(r.pattern)+'"></div>';
