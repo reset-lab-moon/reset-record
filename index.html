@@ -31,9 +31,9 @@ h1{font-size:26px;margin:0 0 4px;font-weight:600;color:var(--gd)}
 .backl{background:none;border:0;color:var(--g);font-size:14px;padding:4px 0;margin-bottom:2px}
 .notice{background:var(--soft);border:1px solid #d3e2bd;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.55;color:#40523a;margin:0 0 12px}
 .notice b{color:var(--gd);margin-right:6px}
-.pos{display:flex;gap:6px;background:#e9ebe3;border-radius:12px;padding:6px;margin:0 0 14px;overflow-x:auto;align-items:center}
+.pos{display:flex;flex-wrap:wrap;gap:6px;background:#e9ebe3;border-radius:12px;padding:6px;margin:0 0 14px;align-items:center}
 .pos span.l{font-size:12px;font-weight:700;padding:0 6px;color:var(--gd);flex:none;white-space:nowrap}
-.pos button{flex:1 0 auto;border:0;background:none;font:inherit;font-size:14px;color:var(--sub);padding:9px 10px;border-radius:9px;white-space:nowrap}
+.pos button{flex:1 1 auto;border:0;background:none;font:inherit;font-size:14px;color:var(--sub);padding:9px 10px;border-radius:9px;white-space:nowrap}
 .pos button.on{background:#fff;color:var(--gd);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
@@ -134,10 +134,10 @@ textarea{min-height:68px;resize:vertical}
 </div>
 <nav id="bnav">
   <a href="#/" data-k="home">훈련실</a>
+  <a href="#/cards" data-k="cards">S 카드</a>
   <a href="#/new" data-k="new">기록하기</a>
   <a href="#/growth" data-k="growth">성장</a>
   <a href="#/list" data-k="list">모아보기</a>
-  <a href="#/cards" data-k="cards">S 카드</a>
   <a href="#/backup" data-k="backup">백업</a>
 </nav>
 <div id="modal" class="modal hide"></div>
