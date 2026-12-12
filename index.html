@@ -240,7 +240,7 @@ function home(){
   var c=byId(cs,selCard),h="";
   if(!storageOK)h+='<div class="warn">이 브라우저에서는 기록을 저장할 수 없습니다. 사생활 보호 모드이거나 저장소 사용이 막혀 있을 수 있습니다. 이 상태에서 쓴 기록은 창을 닫으면 사라집니다.</div>';
   if(!mem.meta.noticeSeen){
-    h+='<div class="card"><h2>먼저 읽어 주세요</h2><p class="note" style="font-size:14px;color:var(--ink)">이 앱의 기록은 평가 대상이 아닙니다. 판단하지 않고 있었던 것만 씁니다. 기록은 이 휴대폰 안에만 저장되고 어디로도 전송되지 않습니다. 누구에게 보여 줄지는 본인이 정합니다. 여러 포지션을 하는 선수는 상황에 맞는 포지션을 눌러 그 카드를 씁니다.</p><p class="note" style="color:var(--warn)">앱이나 브라우저 데이터를 지우면 기록도 사라집니다. 「백업·복원」에서 파일로 저장해 두세요.</p><button class="btn" id="seen">읽었습니다</button></div>';
+    h+='<div class="card"><h2>먼저 읽어 주세요</h2><p class="note" style="font-size:14px;color:var(--ink)">이 앱의 기록은 평가 대상이 아닙니다. 판단하지 않고 있었던 것만 씁니다. 기록은 이 기기 안에만 저장되고 어디로도 전송되지 않습니다. 누구에게 보여 줄지는 본인이 정합니다. 여러 포지션을 하는 선수는 상황에 맞는 포지션을 눌러 그 카드를 씁니다.</p><p class="note" style="color:var(--warn)">앱이나 브라우저 데이터를 지우면 기록도 사라집니다. 「백업·복원」에서 파일로 저장해 두세요.</p><button class="btn" id="seen">읽었습니다</button></div>';
   }
   h+='<div class="notice"><b>교실 연습용</b>실전에서는 미리 정한 S 카드의 순서를 경기 템포에 맞게 실행하고, 기록은 경기 후 그날 안에 남깁니다.</div>';
   h+='<div class="grid two"><div class="card"><div class="ey">01 / RESET PRACTICE</div><h2>어떤 상황에서 복귀할까요?</h2>';
@@ -499,7 +499,7 @@ function csvCell(s){s=String(s==null?"":s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;ret
 function backup(){
   setPage("BACKUP","백업·복원","",{pos:false});
   var lb=mem.meta.lastBackup;
-  view.innerHTML='<div class="card"><h2>파일로 저장</h2><p class="note" style="font-size:14px;color:var(--ink)">기록은 이 휴대폰에만 있습니다. 폰을 바꾸거나 앱·브라우저 데이터를 지우면 사라지므로 가끔 파일로 저장해 두세요.</p>'
+  view.innerHTML='<div class="card"><h2>파일로 저장</h2><p class="note" style="font-size:14px;color:var(--ink)">기록은 이 기기에만 있습니다. 기기를 바꾸거나 앱·브라우저 데이터를 지우면 사라지므로 가끔 파일로 저장해 두세요.</p>'
   +'<p class="note">마지막 백업: '+(lb?esc(lb.slice(0,10)):'없음')+'</p>'
   +'<button class="btn" id="b_json">전체 백업 (JSON)</button><button class="btn sec" id="b_csv">기록 표로 저장 (CSV)</button><button class="btn sec" id="b_gcsv">성장 기록 표로 저장 (CSV)</button><button class="btn sec hide" id="b_share">파일 공유…</button>'
   +'<p class="note">파일을 누구에게 줄지는 본인이 정합니다. 보내지 않아도 불이익이 없습니다.</p></div>'
