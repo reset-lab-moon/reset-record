@@ -190,8 +190,8 @@ function download(name,type,text){
   var b=new Blob([text],{type:type});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 }
 
-var SIG_A=[["body","몸에 힘·호흡이 달라짐"],["emo","정서(불안·초조 등)가 올라옴"]],SIG_B=[["loop","같은 생각이 반복됨"],["result","결과를 먼저 떠올림"]],SIG_N=["none","신호·걸림돌 모두 해당 없음"];
-var SIGNALS=SIG_A.concat(SIG_B,[SIG_N]);
+var SIG_A=[["body","몸에 힘·호흡이 달라짐"],["emo","정서(불안·초조 등)가 올라옴"]],SIG_B=[["regret","아쉬움"],["fear","두려움"],["perfect","완벽주의"],["eval","평가"]],SIG_OLD=[["loop","같은 생각이 반복됨(이전 기록)"],["result","결과를 먼저 떠올림(이전 기록)"]],SIG_N=["none","신호·걸림돌 모두 해당 없음"];
+var SIGNALS=SIG_A.concat(SIG_B,SIG_OLD,[SIG_N]);
 function sigText(arr,codes,none){var t=arr.filter(function(s){return codes.indexOf(s[0])>=0;}).map(function(s){return s[1];});if(!t.length&&codes.indexOf("none")>=0)t=[none||"해당 없음"];return t;}
 var OBST=["아쉬움","두려움","완벽주의","평가"];
 
@@ -356,7 +356,7 @@ function recForm(id,cardId){
     h+='<div class="card"><h2>확인 ② 신호·걸림돌 확인</h2><p class="note" style="margin:0 0 4px">오늘 해당하는 것을 모두 고릅니다.</p>';
     function sigBox(s){return '<label class="chk"><input type="checkbox" data-sig="'+s[0]+'"'+(r.signals.indexOf(s[0])>=0?' checked':'')+'><span>'+esc(s[1])+'</span></label>';}
     h+='<label class="f">신호 <small>(정서·신체)</small></label>'+SIG_A.map(sigBox).join("");
-    h+='<label class="f">걸림돌 <small>(생각)</small></label>'+SIG_B.map(sigBox).join("");
+    h+='<label class="f">걸림돌 <small>(생각)</small></label>'+SIG_B.concat(SIG_OLD.filter(function(o){return r.signals.indexOf(o[0])>=0;})).map(sigBox).join("");
     h+='<div style="margin-top:6px">'+sigBox(SIG_N)+'</div>';
     h+='</div>';
 
@@ -465,7 +465,7 @@ function recView(id){
   var r=byId(mem.records,id);if(!r){location.hash="#/list";return;}
   setPage("TRACK","기록 · "+r.pos,"",{back:"#/list",pos:false});
   var st=function(v){return v===true?"했다":v===false?"하지 않았다":"-";};
-  var sigA=sigText(SIG_A,r.signals).join(", "),sigB=sigText(SIG_B,r.signals).join(", "),sigN=r.signals.indexOf("none")>=0?SIG_N[1]:"";
+  var sigA=sigText(SIG_A,r.signals).join(", "),sigB=sigText(SIG_B.concat(SIG_OLD),r.signals).join(", "),sigN=r.signals.indexOf("none")>=0?SIG_N[1]:"";
   var h='<div class="card"><h2>'+esc(r.date)+(r.situation?' · '+esc(r.situation):'')+'</h2><span class="tag">'+(r.hasScene?'장면 기록':'한 줄 기록')+'</span>'
   +'<p style="margin:12px 0 4px;font-size:14px"><b>오늘 해낸 것</b><br>'+(esc(r.did).replace(/\n/g,"<br>")||"-")+'</p>'
   +'<p style="margin:12px 0 4px;font-size:14px"><b>시작 확인</b> 전환말 '+st(r.steps.trans)+' · 준비 기술 '+st(r.steps.skill)+' · 수행 행동 '+st(r.steps.action)+''+(sigN?'<br><b>신호·걸림돌 확인</b> 해당 없음':'<br><b>신호 확인</b> '+esc(sigA||"-")+'<br><b>걸림돌 확인</b> '+esc(sigB||"-"))+'</p></div>';
@@ -512,7 +512,7 @@ function backup(){
     var head=["포지션","날짜","상황","구분","오늘 해낸 것","전환말 했나","준비 기술 했나","수행 행동 했나","신호 확인","걸림돌 확인","장면","정서","신체","걸림돌","수행 행동","전환말","준비 기술","실행","복귀 체감","오늘의 패턴","다음 적용"];
     var yn=function(v){return v===true?"했다":v===false?"하지 않았다":"";};
     var rows=mem.records.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(r){
-      return [r.pos,r.date,r.situation,r.hasScene?"장면":"한 줄",r.did,yn(r.steps.trans),yn(r.steps.skill),yn(r.steps.action),sigText(SIG_A,r.signals,"해당 없음").join("/"),sigText(SIG_B,r.signals,"해당 없음").join("/"),r.scene,r.r1.emo,r.r1.body,r.r1.obst.join("/"),r.s2.action,r.s2.trans,r.s2.routine,r.s2.exec,r.s2.recovery,r.pattern,r.next].map(csvCell).join(",");});
+      return [r.pos,r.date,r.situation,r.hasScene?"장면":"한 줄",r.did,yn(r.steps.trans),yn(r.steps.skill),yn(r.steps.action),sigText(SIG_A,r.signals,"해당 없음").join("/"),sigText(SIG_B.concat(SIG_OLD),r.signals,"해당 없음").join("/"),r.scene,r.r1.emo,r.r1.body,r.r1.obst.join("/"),r.s2.action,r.s2.trans,r.s2.routine,r.s2.exec,r.s2.recovery,r.pattern,r.next].map(csvCell).join(",");});
     download("reset20-records-"+today()+".csv","text/csv;charset=utf-8","﻿"+head.map(csvCell).join(",")+"\r\n"+rows.join("\r\n"));stamp();backup();
   };
   $("#b_gcsv").onclick=function(){
